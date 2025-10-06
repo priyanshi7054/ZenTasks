@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZenTasks — Minimal Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- UI content (same as before) -->
+  <header class="header">
+    <div class="brand">
+      <div class="logo-dot" aria-hidden="true"></div>
+      <div class="title">ZenTasks</div>
+    </div>
+    <div class="controls">
+      <button id="btn-add" class="btn primary">+ New Task</button>
+      <button id="btn-export" class="btn">Export</button>
+      <label class="btn file-btn">Import
+        <input id="file-import" type="file" accept="application/json" hidden>
+      </label>
+      <button id="btn-clear-completed" class="btn">Clear Completed</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <input id="search" class="search" placeholder="Search tasks... (press /)">
+    <div class="filters">
+      <button data-filter="all" class="filter active">All</button>
+      <button data-filter="active" class="filter">Active</button>
+      <button data-filter="completed" class="filter">Completed</button>
+      <button data-filter="overdue" class="filter">Overdue</button>
+    </div>
+    <select id="sort" class="sort">
+      <option value="order">Custom</option>
+      <option value="due">Due date</option>
+      <option value="priority">Priority</option>
+      <option value="created">Created</option>
+    </select>
+  </section>
+
+  <main>
+    <ul id="task-list" class="task-list"></ul>
+    <div id="empty" class="empty">No tasks yet — click "New Task".</div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modal-title">New Task</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <label class="form-row">Title
+          <input id="title" required maxlength="120">
+        </label>
+        <label class="form-row">Description
+          <textarea id="description" rows="3" maxlength="1000"></textarea>
+        </label>
+        <div class="form-grid">
+          <label>Due date
+            <input id="due" type="date">
+          </label>
+          <label>Priority
+            <select id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <label class="form-row">Tags
+          <input id="tags" placeholder="comma, separated">
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" id="btn-cancel" class="btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
